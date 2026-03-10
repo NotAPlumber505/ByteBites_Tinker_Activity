@@ -1,0 +1,6 @@
+# ByteBites Backend Design Summary
+
+- **Core Concept:** Students needed to understand domain modeling: translating a plain-language feature request into clear class responsibilities, attributes, and relationships across `Customer`, `Item`, `Price`, and `Collection`.
+- **Common Struggles:** The hardest part was deciding where behavior belongs (for example, filtering in `Collection` vs `Item` helpers, and total math in `Price` vs `Collection`). Another common struggle was handling the spec mismatch where a `Transaction` object is requested, but only four classes were allowed in the candidate design.
+- **AI's Role:** AI was helpful for quickly drafting UML structure, naming methods, and turning design comments into scaffold code and tests. AI could be misleading when it over-optimized the model or introduced assumptions (like default currency behavior) that were not explicitly in the spec.
+- **Guidance:** I would guide a student by asking them to map each sentence of the spec to exactly one class responsibility before writing code. Then I would ask them to justify each method in one sentence ("what output should this produce?") so they can self-correct without being given the full implementation.
