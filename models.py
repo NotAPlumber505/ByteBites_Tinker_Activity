@@ -62,19 +62,31 @@ class Price:
         Refinement target: normalize currency format (e.g., uppercase) and
         enforce non-negative amounts.
         """
-        self.amount = amount
-        self.currency = currency
+        normalized_amount = Decimal(amount)
+        normalized_currency = currency.strip().upper()
+
+        if normalized_amount < Decimal("0"):
+            raise ValueError("Price amount cannot be negative.")
+        if not normalized_currency:
+            raise ValueError("Currency cannot be empty.")
+
+        self.amount = normalized_amount
+        self.currency = normalized_currency
 
     def add(self, other: Price) -> Price:
         """Return a new Price that is the sum of this and other.
 
         Refinement target: require matching currencies; raise ValueError if not.
         """
-        pass
+        if self.currency != other.currency:
+            raise ValueError("Cannot add prices with different currencies.")
+        return Price(amount=self.amount + other.amount, currency=self.currency)
 
     def multiply(self, quantity: int) -> Price:
         """Return a new Price multiplied by quantity."""
-        pass
+        if quantity < 0:
+            raise ValueError("Quantity cannot be negative.")
+        return Price(amount=self.amount * Decimal(quantity), currency=self.currency)
 
 
 class Collection:
@@ -96,12 +108,24 @@ class Collection:
 
         Refinement target: when duplicates exist, remove the first match.
         """
-        pass
+        target_name = item_name.strip().lower()
+        for index, item in enumerate(self.items):
+            if item.name.strip().lower() == target_name:
+                del self.items[index]
+                return True
+        return False
 
     def filter_by_category(self, category: str) -> List[Item]:
         """Return items that match the requested category."""
-        pass
+        return [item for item in self.items if item.is_in_category(category)]
 
     def get_total_cost(self, selected_items: List[Item]) -> Price:
         """Return total cost for selected items using Price arithmetic."""
-        pass
+        if not selected_items:
+            return Price(amount=Decimal("0"), currency="USD")
+
+        total = Price(amount=Decimal("0"), currency=selected_items[0].price.currency)
+        for item in selected_items:
+            total = total.add(item.price)
+
+        return total
