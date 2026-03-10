@@ -1,3 +1,10 @@
+# Candidate Classes
+
+1. Customer
+2. Item
+3. Price
+4. Collection
+
 Client Feature Request
 We need to build the backend logic for the ByteBites app. The system needs to manage our customers, tracking their names and their past purchase history so the system can verify they are real users.
 
